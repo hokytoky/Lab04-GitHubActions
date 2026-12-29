@@ -1,0 +1,37 @@
+name: Check C++ Answers
+
+on:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile C++ program
+        run: g++ -std=c++17 main.cpp -o solution
+
+      - name: Run answer checks
+        run: |
+          actual1=$(echo "2" | ./solution)
+          expected1="12.566370614"
+          diff1=$(awk -v a="$actual1" -v b="$expected1" 'BEGIN { d = a - b; if (d < 0) d = -d; print (d > 0.001) }')
+          if [ "$diff1" -eq 1 ]; then
+            echo "FAILED Test 1! Input: 2 | Expected: $expected1 | Actual: $actual1"
+            exit 1
+          fi
+
+          actual2=$(echo "10" | ./solution)
+          expected2="314.15926535"
+          diff2=$(awk -v a="$actual2" -v b="$expected2" 'BEGIN { d = a - b; if (d < 0) d = -d; print (d > 0.001) }')
+          if [ "$diff2" -eq 1 ]; then
+            echo "FAILED Test 2! Input: 10 | Expected: $expected2 | Actual: $actual2"
+            exit 1
+          fi
+
+          echo "All tests passed successfully!"
