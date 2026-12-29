@@ -11,7 +11,7 @@ int main() {
   piNumber = 3.1415926535;
   cin >> circleRadius;
 
-  circleArea = piNumber * circleRadius;
+  circleArea = piNumber * circleRadius * circleRadius;
 
   cout << circleArea << endl;
 
